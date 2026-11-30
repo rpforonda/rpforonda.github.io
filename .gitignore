@@ -18,3 +18,7 @@
 
 # local Claude Code worktrees
 /.claude/
+
+# built by the Practice Planner crate
+/drills/dist
+/drills/target

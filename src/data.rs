@@ -200,6 +200,16 @@ pub const PROJECTS: &[Project] = &[
         links: &[],
     },
     Project {
+        id: 8,
+        title: "Practice Planner: Volleyball & Basketball",
+        category: Category::Web,
+        problem: "Coming up with fresh drills for every volleyball and basketball practice took a coach hours each week.",
+        solution: "Rust + Leptos web app: pick what to work on, the team level and the practice length, and get a timed plan of drills with steps, coaching cues, animated court diagrams and a demo video for each.",
+        result: "A 99-drill library that installs on a phone and works offline in the gym; the diagrams and steps work without a signal.",
+        stack: &["Rust", "Leptos", "WebAssembly", "SVG animation", "Service worker"],
+        links: &[("Open the app", "drills/")],
+    },
+    Project {
         id: 4,
         title: "User Profile & Auth Module",
         category: Category::FullStack,

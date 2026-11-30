@@ -97,6 +97,32 @@ and later) and, on older iOS, loops a short silent `<audio>` after the first tap
 running, every tap resumes it and starts a one-sample silent sound on it (`audio.js` only tries on the first
 `touchstart`, which Safari doesn't accept). The game's Sound button still turns sound off.
 
+## Practice Planner (`drills/`)
+
+A separate Rust + Leptos app, served at `/drills/` and linked from the Projects section. Pick a sport (volleyball or
+basketball), what to work on, the team level and the practice length (1 to 3 hours), and it builds a timed plan:
+a warm-up, rotating skill blocks and a game to finish. Every drill has steps, coaching cues, an animated court
+diagram and a demo video.
+
+```bash
+cd drills
+cargo test             # drill data, diagrams and plan building
+trunk serve            # http://localhost:8081
+trunk build --release  # static output in drills/dist/
+```
+
+- **Drills:** `src/volleyball.rs` and `src/basketball.rs`, one `Drill` per entry. `cargo test` checks that ids are
+  unique, every drill is complete, every focus has drills at every level and every diagram parses.
+- **Diagrams:** a small text format (see the top of `src/diagram.rs`) drawn as SVG and animated with SMIL, so the
+  animations work offline with no video. They stop for people who ask for reduced motion.
+- **Videos:** YouTube links found and checked by hand. They load only when tapped, from youtube-nocookie.com, and
+  need a connection.
+- **Offline:** `sw.js` caches the app on the first visit; after that it opens with no signal. It can be added to a
+  phone's home screen (`manifest.webmanifest`).
+- **Deploy:** the Pages workflow builds it with `--public-url <base>drills/` and copies `drills/dist` into the site.
+
+Backlog: let coaches add their own drills.
+
 ## Deploy (GitHub Pages)
 
 1. `git init`, commit, and push to a new GitHub repo.
