@@ -38,6 +38,7 @@ jobs:
           workspaces: |
             .
             .game-src
+            drills
 
       # Installed straight into ~/.cargo/bin: jetli/trunk-action@v0.5.0 started failing
       # on 2026-10-23 ("EXDEV: cross-device link not permitted") because it moves the
@@ -75,6 +76,15 @@ jobs:
           trunk build --release --public-url "$base"
           scripts/prerender.sh dist "$base"
           touch dist/.nojekyll
+
+      # The Practice Planner is its own crate, served at /drills/.
+      - name: Build Practice Planner → drills/
+        run: |
+          repo="${{ github.event.repository.name }}"
+          if [[ "$repo" == "${{ github.repository_owner }}.github.io" ]]; then base="/"; else base="/$repo/"; fi
+          (cd drills && trunk build --release --public-url "${base}drills/")
+          rm -rf dist/drills
+          cp -r drills/dist dist/drills
 
       - uses: actions/upload-pages-artifact@v3
         with:

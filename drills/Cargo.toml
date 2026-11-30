@@ -1,0 +1,19 @@
+[package]
+name = "practice-planner"
+version = "0.1.0"
+edition = "2021"
+description = "Volleyball and basketball practice planner: pick what to work on, get a timed practice of drills with videos and animated court diagrams."
+license = "MIT"
+
+# Its own app, not part of the portfolio crate one folder up.
+[workspace]
+
+[dependencies]
+leptos = { version = "0.8.22", features = ["csr"] }
+web-sys = { version = "0.3.106", features = ["Storage", "Navigator", "MediaQueryList"] }
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
