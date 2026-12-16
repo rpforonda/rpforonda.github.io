@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Portfolio Pages directory ownership</title><style>body{max-width:76ch;margin:2rem auto;padding:0 1rem;font:16px/1.5 system-ui}th,td{text-align:left;vertical-align:top;padding:.5rem;border-bottom:1px solid #bbb}table{width:100%;border-collapse:collapse}code{overflow-wrap:anywhere}</style></head><body>
+<h1>Portfolio Pages directory ownership</h1>
+<p>The shared rule is to put behavior and tests with their owner, not with whichever caller is adding them.</p>
+<table><thead><tr><th scope="col">Path</th><th scope="col">Owns</th><th scope="col">What belongs here</th></tr></thead><tbody>
+<tr><td><code>src/</code></td><td>Portfolio UI and content</td><td>Portfolio routes, data and shared browser UI. No game engine or release automation.</td></tr>
+<tr><td><code>play/</code></td><td>Portfolio’s game entry</td><td>The host page around the game. Change game rules in Block Coders, not here.</td></tr>
+<tr><td><code>public/</code></td><td>Published static assets</td><td>Treat public/block-coders as release output or mirror, not the game source.</td></tr>
+<tr><td><code>scripts/ and .github/workflows/</code></td><td>Build and release</td><td>Review and verify the pinned game revision before bundling it. Preserve build/deploy separation.</td></tr>
+</tbody></table>
+<h2>Placement rules</h2><ol>
+<li>Place code by the behavior it owns and where it executes, not by language, filename or the caller adding it. Keep tests with the owning component, except genuinely cross-component workflow and rig tests.</li>
+<li>Keep policy separate from adapters. Every cross-directory dependency must use an explicit interface; do not copy behavior to avoid a dependency or extract a generic helper before there is real reuse.</li>
+<li>Before adding a source file, identify its owning directory. If a change adds or changes a cross-boundary dependency or creates an exception, explain it in the PR and update the nearest scope note. Move a misplaced file only in a scoped follow-up.</li>
+<li>Use the existing verification loop for mechanical rules such as forbidden dependencies or shipping test-only code. Reuse checks already present. Review semantic placement rather than guessing from filenames. Any new rule must name what is rejected and where it belongs.</li>
+</ol>
+<h2>Verification</h2><p>Use existing Pages workflow and a local build or gameplay smoke test when runtime changes. A main push can trigger deployment even for docs, so do not treat merging this as operationally inert.</p>
+<h2>Handoff format</h2><p>Use HTML for handoffs and plain text in channels that do not render HTML. Do not create Markdown content unless the owner requests it. Preserve existing documents and required filenames; an AGENTS.md pointer may be plain text.</p>
+</body></html>
