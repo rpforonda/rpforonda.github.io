@@ -47,9 +47,14 @@ The game is its own repo, [rpforonda/block-coders](https://github.com/rpforonda/
 macroquad doesn't use wasm-bindgen, so it can't be a Leptos component. Instead it's a standalone page in `play/`
 that the site embeds in an iframe and only loads when someone clicks **Play**.
 
+Both Pages and the local helper read the Block Coders commit from `.github/game-revision` at the site’s HEAD.
+To update it, review the game changes, build scripts, lockfile and web assets, then commit the new
+40-character lowercase SHA to the site. Missing or invalid pins stop the build. Local edits to the
+game checkout are excluded.
+
 ```bash
-scripts/build-game.sh            # clones/updates the game into .game-src/ and writes play/block-coders.wasm
-scripts/build-game.sh ../block-coders   # or build from an existing checkout
+scripts/build-game.sh                   # fetch just the pinned commit and write play/block-coders.wasm
+scripts/build-game.sh ../block-coders   # use a local checkout at that same commit
 trunk serve                      # the game is at /play/index.html
 ```
 
