@@ -81,13 +81,22 @@ jobs:
         run: |
           repo="${{ github.event.repository.name }}"
           if [[ "$repo" == "${{ github.repository_owner }}.github.io" ]]; then base="/"; else base="/$repo/"; fi
-          trunk build --release --public-url "$base"
+          trunk build --locked --release --public-url "$base"
           scripts/prerender.sh dist "$base"
           touch dist/.nojekyll
 
-      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
+      # Keep .nojekyll and pin the upload action directly.
+      - name: Archive Pages site
+        run: |
+          tar --dereference --hard-dereference --directory dist \
+            -cf "$RUNNER_TEMP/artifact.tar" --exclude=.git --exclude=.github .
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          path: dist
+          name: github-pages
+          path: ${{ runner.temp }}/artifact.tar
+          retention-days: 1
+          if-no-files-found: error
 
   deploy:
     needs: build
